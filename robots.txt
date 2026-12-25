@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://harsh-h4x.github.io/sitemap.xml
