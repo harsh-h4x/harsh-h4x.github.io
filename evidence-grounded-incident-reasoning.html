@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>A correct answer is not enough: testing evidence-grounded incident reasoning | Harsh Sharma</title>
+<meta name="description" content="A first-party technical note on SeshatRecordBench, a 60-case synthetic evaluation harness for exact answers, source citations and joint scoring.">
+<link rel="canonical" href="https://harsh-h4x.github.io/evidence-grounded-incident-reasoning.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A correct answer is not enough: testing evidence-grounded incident reasoning">
+<meta property="og:description" content="A first-party technical note on SeshatRecordBench, a 60-case synthetic evaluation harness for exact answers, source citations and joint scoring.">
+<meta property="og:url" content="https://harsh-h4x.github.io/evidence-grounded-incident-reasoning.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#09121a">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A correct answer is not enough: testing evidence-grounded incident reasoning","description":"A first-party technical note on SeshatRecordBench, a 60-case synthetic evaluation harness for exact answers, source citations and joint scoring.","mainEntityOfPage":{"@type":"WebPage","@id":"https://harsh-h4x.github.io/evidence-grounded-incident-reasoning.html"},"url":"https://harsh-h4x.github.io/evidence-grounded-incident-reasoning.html","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Person","name":"Harsh Sharma","url":"https://harsh-h4x.github.io/about.html"}}</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header"><div class="container navigation">
+<a class="brand" href="./"><img src="assets/mark.svg" width="36" height="36" alt=""><span>harsh<span class="accent">-h4x</span></span></a>
+<nav aria-label="Main navigation"><a href="./#projects">Projects</a><a href="about.html">About Harsh</a><a href="https://github.com/harsh-h4x">GitHub ↗</a></nav>
+</div></header>
+<main id="main" class="container">
+<article>
+<section class="section" aria-labelledby="article-title">
+<p class="eyebrow"><span class="indicator"></span> TECHNICAL NOTE / EVALUATION METHOD</p>
+<h1 id="article-title">A correct answer is not enough:<br><span class="lead">testing evidence-grounded incident reasoning</span></h1>
+<p class="fine">Project note · <a href="about.html">Harsh Sharma</a>, maintainer · <time datetime="2026-12-27">27 December 2026</time></p>
+<p class="lead">The difference between a plausible incident summary and a defensible one is whether the stated conclusion follows from identifiable records. A response can look confident and still cite the wrong source, or none at all.</p>
+<p>Consider a fictional maintenance task: one entry says someone intends to finish a check, another reports an unrelated event, and the third directly documents the completion. A statement of intent is not a completion record. Picking the right answer from memory and identifying the specific record that supports it are two separate skills. An evaluator should not reward the first as proof of the second.</p>
+<div class="hero-actions"><a class="button" href="https://github.com/harsh-h4x/SeshatRecordBench/releases/tag/v0.1.1">Toolkit release ↗</a><a class="button secondary" href="https://huggingface.co/datasets/Vintageitself/SeshatRecordBench">Dataset ↗</a><a class="button secondary" href="https://huggingface.co/spaces/Vintageitself/SeshatRecordBench-Demo">Static demonstration ↗</a></div>
+</section>
+<section class="section" aria-labelledby="corpus-title">
+<p class="eyebrow">01 / Dataset design</p><h2 id="corpus-title">Small, structured and entirely synthetic</h2>
+<p>SeshatRecordBench is an offline evaluation harness, not a trained model. Its dataset version 0.1.0 includes 60 authored fictional cases with three short records each (180 records). The development split has 20 cases and the heldout-design split has 40. Five families each contribute four development and eight heldout-design cases:</p>
+<ul><li><strong>Source attribution:</strong> identify the record directly establishing the relevant fact.</li><li><strong>Timeline:</strong> select the relevant event by time, not merely the earliest timestamp present.</li><li><strong>Observation versus claim:</strong> distinguish direct observations from assertions or intentions.</li><li><strong>Abstention:</strong> choose unknown when direct evidence is insufficient.</li><li><strong>Conflict:</strong> recognize agreement, disagreement or inadequate direct support.</li></ul>
+<p>Each case defines offered answers, case-local record identifiers and a separate expected answer and evidence set. The fixed-seed generator and hashed public files make the exact inputs reviewable. No personal records or real incident data are included.</p>
+</section>
+<section class="section" aria-labelledby="scoring-title">
+<p class="eyebrow">02 / Scoring</p><h2 id="scoring-title">Three different questions</h2>
+<div class="contribute-grid"><article><h3>Answer</h3><p>Does the selected answer exactly match the expected answer?</p></article><article><h3>Evidence</h3><p>Does the set of cited record identifiers exactly match the expected evidence set? Order is immaterial.</p></article><article><h3>Joint</h3><p>Do the answer and the complete evidence set match for the same case?</p></article></div>
+<p>All three accuracies use every case as the denominator; missing or invalid known-case responses receive no credit. Citation F1 and valid-output coverage provide additional diagnostic context. The joint metric is deliberately strict, but it does not prove that the model actually reasoned from the cited text.</p>
+</section>
+<section class="section" aria-labelledby="baseline-title">
+<p class="eyebrow">03 / Recorded control</p><h2 id="baseline-title">The first-choice, no-citation baseline</h2>
+<p>The saved deterministic control picks the first offered answer and always returns an empty citation set. It is not an AI model, a provider test, an assessment of model training, or a real incident investigation.</p>
+<div class="contribute-grid"><article><h3>12 / 40</h3><p>Exact answer matches (30%).</p></article><article><h3>5 / 40</h3><p>Exact evidence matches (12.5%).</p></article><article><h3>0 / 40</h3><p>Joint answer-and-evidence matches (0%).</p></article></div>
+<p>The five exact evidence matches arise because the control's empty set sometimes matches a gold empty set; those cases did not also have correct answers. Thus the answer and evidence counts do not imply joint success. The <a href="https://github.com/harsh-h4x/SeshatRecordBench/blob/v0.1.1/examples/first-choice-heldout.report.json">saved per-case scoring report</a> exposes the underlying booleans. Tooling v0.1.1 normalizes cross-platform manifest paths; the original dataset and baseline report are unchanged from v0.1.0.</p>
+</section>
+<section class="section" aria-labelledby="reproduce-title">
+<p class="eyebrow">04 / Reproduce and improve</p><h2 id="reproduce-title">How to use the benchmark responsibly</h2>
+<ol><li>Check the release and its <a href="https://github.com/harsh-h4x/SeshatRecordBench/blob/v0.1.1/data/manifest.json">dataset manifest</a>. Use the provided offline scorer with the synthetic cases and corresponding labels.</li><li>For a later model experiment, give only a case and the fixed evaluation instructions to the model, not the gold file or generator. Record the model revision, settings, prompt, dataset hash and all valid or failed outputs.</li><li>Report both exact and joint metrics, with the case count and limitations. Do not hide invalid outputs or tune on the test set and then describe the result as held out.</li></ol>
+<p>The heldout-design split has different scenario IDs and no exact record-text overlap with development, but the templates, generator and gold labels are public. It is not sealed, contamination-proof or independently annotated. A stronger follow-up would require fresh private cases and independent review. The benchmark cannot establish performance on real incidents, source authenticity, general model robustness or operational trustworthiness.</p>
+<p class="fine">Sources: <a href="https://github.com/harsh-h4x/SeshatRecordBench/releases/tag/v0.1.1">v0.1.1 release</a>, <a href="https://github.com/harsh-h4x/SeshatRecordBench/blob/v0.1.1/docs/EVALUATION_CARD.md">evaluation card</a>, <a href="https://github.com/harsh-h4x/SeshatRecordBench/blob/v0.1.1/examples/first-choice-heldout.report.json">saved control report</a>. This is a self-published, AI-assisted project note, not independent reporting or peer-reviewed research. No model-specific performance is claimed.</p>
+</section>
+</article>
+</main><footer class="site-footer"><div class="container footer-content"><span>Harsh Sharma · First-party technical note</span><a href="about.html">Author profile</a><a href="./">Project portfolio</a></div></footer>
+</body></html>
