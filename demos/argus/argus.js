@@ -51,3 +51,12 @@ $("events").onclick=()=>save("argus-events.json",JSON.stringify(events(),null,2)
 $("brief").onclick=()=>save("argus-brief.txt",brief(),"text/plain");
 $("register").onclick=()=>save("argus-register.json",JSON.stringify(visible(),null,2),"application/json");
 render();
+
+async function catalogStatus(fetcher=fetch){
+ const r=await fetcher("https://api.github.com/repos/cisagov/kev-data",{method:"GET",mode:"cors",credentials:"omit",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(8000)});
+ if(!r.ok)throw Error("Metadata request failed.");
+ const m=await r.json();
+ if(m.full_name?.toLowerCase()!=="cisagov/kev-data"||typeof m.pushed_at!=="string"||!Number.isFinite(Date.parse(m.pushed_at)))throw Error("Unexpected metadata.");
+ return {mirror_pushed_at:new Date(m.pushed_at).toISOString(),checked_at:new Date().toISOString()};
+}
+$("catalog").onclick=async()=>{const b=$("catalog");b.disabled=true;$("catalog-status").textContent="Checking official mirror metadata…";try{const result=await catalogStatus();$("catalog-status").textContent="Mirror repository last push: "+result.mirror_pushed_at+" | Checked: "+result.checked_at+". Repository freshness only; not catalog publication time."}catch(e){$("catalog-status").textContent="Unable to retrieve metadata now. No live status available."}finally{b.disabled=false}};
