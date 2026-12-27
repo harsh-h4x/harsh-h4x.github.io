@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>AegisLedger | Fictional ledger review</title>
+<style>
+:root{--bg:#0c1522;--panel:#142238;--border:#304459;--text:#edf4fa;--muted:#aabdd1;--accent:#81d8cb;--warn:#ffd489}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,sans-serif}header{border-bottom:1px solid var(--border);padding:1.4rem 0;background:#101e30}.shell{width:min(1200px,94%);margin:auto}.eyebrow{font-size:.8rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;font-weight:700}h1{font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.15;margin:.3rem 0}h2{margin:0 0 .75rem;font-size:1.2rem}p{margin:.4rem 0 1rem}.subtitle{color:var(--muted);max-width:72ch}.badge{display:inline-block;background:#203b45;color:#b8f1df;border:1px solid #406861;border-radius:4px;padding:.3rem .65rem;font-weight:600;font-size:.8rem}main{padding:1.3rem 0 2rem}.notice{border-left:3px solid var(--warn);padding:.65rem 1rem;background:#1f2938;color:#ffdfb3}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1.1rem 0}.tile,.panel{background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:1rem}.value{font-size:1.9rem;font-weight:700;color:var(--accent)}.muted{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1rem}.controls{display:flex;align-items:end;gap:.65rem;flex-wrap:wrap;margin-bottom:.75rem}label{display:block;font-size:.85rem;color:var(--muted)}button,select,input{font:inherit;border:1px solid #59768a;border-radius:5px;background:#172b3e;color:#f4fbff;padding:.55rem .65rem}button{cursor:pointer;font-weight:650}button:hover{background:#224b5d}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-offset:3px}button.primary{background:#287468;border-color:#81d8cb;color:white}button:disabled{opacity:.6;cursor:not-allowed}svg{height:auto;min-height:300px;width:100%;background:#101b2c;border:1px solid #35506c;border-radius:8px}.scroll{overflow:auto;max-height:300px}table{border-collapse:collapse;width:100%;font-size:.87rem}th,td{border-bottom:1px solid #31445a;text-align:left;padding:.55rem .4rem;vertical-align:top}th{color:#b9d9e7;position:sticky;top:0;background:var(--panel)}td button{font-size:.8rem;padding:.3rem .45rem}tr.selected{background:#234151}.chip{border:1px solid #536880;border-radius:4px;padding:.1rem .35rem;display:inline-block;font-size:.78rem}.chip.medium{color:#ffde9d;border-color:#b99d57}.chip.low{color:#a6edec}.detail{border:1px solid #3d5c74;border-radius:5px;padding:.8rem;background:#101d2e;margin:.7rem 0}.detail p{margin:.4rem 0;overflow-wrap:anywhere}.review{display:grid;gap:.6rem}.full{margin-top:1rem}.log{margin:0;padding-left:1.2rem}.log li{margin:.5rem 0;overflow-wrap:anywhere}.status{min-height:1.5em;color:var(--accent)}.small{font-size:.85rem}code{overflow-wrap:anywhere}footer{padding:0 0 1.4rem}.sr{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="shell"><div class="eyebrow">AegisLedger • local-first review workspace</div><h1>Trace the fictional ledger.</h1><p class="subtitle">Visualize recorded relationships, inspect explainable exercise markers, and document a human decision with a verifiable local audit trail.</p><span class="badge">Training dataset · no live blockchain · no funds</span></div></header>
+<main class="shell">
+<div class="notice"><strong>Training only.</strong> All networks, wallets, values and transactions are fictional. No real screening, compliance decisions, investment advice or external lookups.</div>
+<div class="tiles" aria-label="Filtered fixture summary"><div class="tile"><div class="muted">Transactions</div><div class="value" id="txCount">0</div></div><div class="tile"><div class="muted">Wallet labels</div><div class="value" id="walletCount">0</div></div><div class="tile"><div class="muted">Review cues</div><div class="value" id="cueCount">0</div></div><div class="tile"><div class="muted">Dispositions</div><div class="value" id="reviewCount">0</div></div></div>
+<div class="layout">
+<section class="panel" aria-labelledby="graphTitle">
+<h2 id="graphTitle">Relationship map</h2>
+<div class="controls"><div><label for="chain">Fixture network</label><select id="chain"><option value="">All fixture networks</option><option>fixture-alpha</option><option>fixture-beta</option><option>fixture-gamma</option></select></div><div><label for="cue">Review filter</label><select id="cue"><option value="">All observations</option><option value="flagged">Exercise cues</option><option value="reviewed">Reviewed</option></select></div><button id="reset">Reset demo</button></div>
+<svg id="graph" viewBox="0 0 620 350" role="img" aria-labelledby="mapTitle mapDesc"><title id="mapTitle">Fictional wallet relationships</title><desc id="mapDesc">Arrows point from synthetic senders to synthetic recipients; table below provides equivalent information.</desc></svg>
+<p id="legend" class="muted small" aria-live="polite"></p>
+<h2>Recorded transactions</h2><div class="scroll"><table><thead><tr><th scope="col">ID</th><th scope="col">Fixture network</th><th scope="col">Toy units</th><th scope="col">Cue</th><th scope="col">Review</th></tr></thead><tbody id="txRows"></tbody></table></div>
+</section>
+<section class="panel" aria-labelledby="reviewTitle">
+<h2 id="reviewTitle">Analyst desk</h2><p class="muted small">Select a row to inspect provenance. Cues indicate training markers, not illicit behavior.</p><div id="detail" class="detail" aria-live="polite">Select a transaction.</div>
+<form id="reviewForm" class="review"><div><label for="decision">Training disposition</label><select id="decision"><option value="context-needed">Context needed</option><option value="data-quality-issue">Data quality issue</option><option value="closed-no-finding">Close, no finding</option></select></div><button type="submit" class="primary" id="reviewBtn" disabled>Record disposition</button></form>
+<div class="status" role="status" id="reviewStatus"></div>
+<h2>Review ledger</h2><ul id="auditList" class="log muted"></ul>
+</section>
+</div>
+<section class="panel full" aria-labelledby="exportTitle"><h2 id="exportTitle">Export evidence</h2><p>Download the selected session as JSON (validated fixture observations, shared event-schema records, and SHA-256 links). Verify chain consistency locally; recomputing a whole chain can defeat this check.</p>
+<div class="controls"><button id="verify">Verify SHA-256 chain</button><button class="primary" id="download">Download report JSON</button></div><div class="status" role="status" id="exportStatus"></div><p class="small muted">Runs wholly in your browser. No backend, analytics, external assets, API calls or persistent server storage. Refreshing resets the session; export first.</p></section>
+</main>
+<footer class="shell small muted">AegisLedger v0.1.0 • Fictional exercise. Internal checksums are not immutable records or legal proof.</footer>
+<script>
+"use strict";
+const fixture=[
+{"id":"fictional-tx-a","chain":"fixture-alpha","sender":"fictional-wallet-amber","recipient":"fictional-wallet-slate","units":12,"observed_at":"2026-01-01T12:00:00Z"},
+{"id":"fictional-tx-b","chain":"fixture-alpha","sender":"fictional-wallet-amber","recipient":"fictional-wallet-amber","units":4,"observed_at":"2026-01-01T12:05:00Z"},
+{"id":"fictional-tx-c","chain":"fixture-beta","sender":"fictional-wallet-jade","recipient":"fictional-wallet-coral","units":999,"observed_at":"2026-01-01T12:10:00Z"},
+{"id":"fictional-tx-d","chain":"fixture-gamma","sender":"fictional-wallet-coral","recipient":"fictional-wallet-slate","units":42,"observed_at":"2026-01-01T12:15:00Z"}
+];
+const $=id=>document.getElementById(id);let events=[],audit=[],selected=null,pending=false;
+const zero="0".repeat(64),encoder=new TextEncoder();
+function sortObj(v){if(Array.isArray(v))return v.map(sortObj);if(v&&typeof v==="object")return Object.fromEntries(Object.keys(v).sort().map(k=>[k,sortObj(v[k])]));return v;}
+function canonical(v){return JSON.stringify(sortObj(v));}
+async function sha(v){const buf=await crypto.subtle.digest("SHA-256",encoder.encode(canonical(v)));return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+function cues(t){
+ const a=[];
+ if(t.sender===t.recipient)a.push(["fixture.self-transfer","low","Fictional sender and recipient are identical; review data quality."]);
+ if(t.units===999)a.push(["fixture.marker-value","medium","Synthetic exercise marker value; ask reviewer to inspect fixture context."]);
+ return a.length?a:[["fixture.observed","info","Fictional transaction recorded; no exercise marker."]];
+}
+async function event(t,kind,severity,summary,time=t.observed_at){const body={schema_version:"1",source:"aegis-ledger",observed_at:time,event_type:kind,severity,summary,evidence_refs:[t.id]};return {event_id:"aegis-"+(await sha(body)).slice(0,32),...body};}
+async function appendEvent(e){const entry={index:audit.length+1,previous_sha256:audit.length?audit.at(-1).sha256:zero,event:e};audit.push({...entry,sha256:await sha(entry)});events.push(e);}
+function reviews(t){return events.filter(e=>e.event_type==="fixture.review"&&e.evidence_refs[0]===t.id);}
+function filtered(){return fixture.filter(t=>(!$("chain").value||t.chain===$("chain").value)&&(!$("cue").value||($("cue").value==="flagged"?cues(t)[0][1]!=="info":reviews(t).length>0)));}
+function cell(row,txt){let c=row.insertCell();c.textContent=txt;return c;}
+function update(){
+ const txs=filtered(),ids=[...new Set(txs.flatMap(t=>[t.sender,t.recipient]))].sort();
+ $("txCount").textContent=txs.length;$("walletCount").textContent=ids.length;
+ $("cueCount").textContent=txs.filter(t=>cues(t)[0][1]!=="info").length;$("reviewCount").textContent=txs.reduce((n,t)=>n+reviews(t).length,0);
+ const graph=$("graph"),title=graph.querySelector("title"),desc=graph.querySelector("desc");graph.replaceChildren(title,desc);
+ const ns="http://www.w3.org/2000/svg";
+ function el(tag,atts,txt,into=graph){let x=document.createElementNS(ns,tag);Object.entries(atts).forEach(([k,v])=>x.setAttribute(k,v));if(txt)x.textContent=txt;into.append(x);return x;}
+ const defs=el("defs",{}),marker=el("marker",{id:"arrow",markerWidth:8,markerHeight:6,refX:24,refY:3,orient:"auto"},null,defs);el("path",{d:"M0,0 L8,3 L0,6 Z",fill:"#81d8cb"},null,marker);
+ const pos=new Map(ids.map((id,i)=>[id,[310+180*Math.cos(2*Math.PI*i/ids.length),173+112*Math.sin(2*Math.PI*i/ids.length)]]));
+ for(const t of txs){const [x1,y1]=pos.get(t.sender),[x2,y2]=pos.get(t.recipient);
+ if(t.sender===t.recipient)el("circle",{cx:x1+14,cy:y1-13,r:24,stroke:"#ffd489",fill:"none","stroke-width":3});
+ else el("line",{x1,y1,x2,y2,stroke:"#81d8cb","stroke-width":2,"marker-end":"url(#arrow)"});
+ }
+ for(const [id,[x,y]] of pos){el("circle",{cx:x,cy:y,r:12,fill:"#ffd489"});el("text",{x,y:y+28,fill:"#edf4fa","text-anchor":"middle","font-size":12},id.replace("fictional-wallet-","wallet-"));}
+ $("legend").textContent=ids.length+" fictional wallet labels · "+txs.length+" recorded transfers";
+ const rows=$("txRows");rows.replaceChildren();
+ for(const t of txs){const row=rows.insertRow();if(selected&&selected.id===t.id)row.className="selected";cell(row,t.id);cell(row,t.chain);cell(row,t.units);const c=row.insertCell(),span=document.createElement("span");span.className="chip "+cues(t)[0][1];span.textContent=cues(t)[0][1];c.append(span);const rc=row.insertCell();const button=document.createElement("button");button.type="button";button.textContent=reviews(t).length?"Reviewed":"Inspect";button.setAttribute("aria-label","Inspect "+t.id);button.onclick=()=>{selected=t;renderDetail();update();$("reviewTitle").scrollIntoView({block:"nearest"});};rc.append(button);}
+ if(!txs.length){let row=rows.insertRow(),c=row.insertCell();c.colSpan=5;c.textContent="No matching fixture transactions.";}
+}
+function renderDetail(){const container=$("detail");container.replaceChildren();if(!selected){container.textContent="Select a transaction."; $("reviewBtn").disabled=true;return;}
+ for(const [k,v] of [["Transaction",selected.id],["Network",selected.chain],["Sender",selected.sender],["Recipient",selected.recipient],["Recorded time",selected.observed_at],["Toy units",selected.units],["Review cue",cues(selected).map(x=>x[2]).join(" ")]]){
+  const p=document.createElement("p"),b=document.createElement("strong");b.textContent=k+": ";p.append(b,document.createTextNode(v));container.append(p);
+ }
+ $("reviewBtn").disabled=pending;
+}
+function renderAudit(){const log=$("auditList");log.replaceChildren();const reviewed=events.filter(e=>e.event_type==="fixture.review");if(!reviewed.length){const li=document.createElement("li");li.textContent="No analyst dispositions recorded yet.";log.append(li);}for(const e of reviewed){const li=document.createElement("li");li.textContent=e.evidence_refs[0]+" — "+e.summary.replace("Human training disposition recorded. ","");log.append(li);}}
+async function verifyChain(){let prev=zero;for(let i=0;i<audit.length;i++){const {sha256,...body}=audit[i];if(body.index!==i+1||body.previous_sha256!==prev||await sha(body)!==sha256)return false;prev=sha256;}return audit.length===events.length;}
+async function runReset(){if(pending)return;pending=true;selected=null;events=[];audit=[];$("reviewBtn").disabled=true;$("reset").disabled=true;$("download").disabled=true;$("verify").disabled=true;$("chain").value="";$("cue").value="";$("reviewStatus").textContent="";$("exportStatus").textContent="";for(const tx of fixture)for(const cue of cues(tx))await appendEvent(await event(tx,...cue));pending=false;$("reset").disabled=false;$("download").disabled=false;$("verify").disabled=false;renderDetail();update();renderAudit();}
+$("chain").onchange=$("cue").onchange=update;
+$("reset").onclick=()=>runReset().catch(showErr);
+function showErr(){pending=false;$("reviewStatus").textContent="Cryptographic operation unavailable. Use a modern browser over HTTPS or localhost.";}
+$("reviewForm").onsubmit=async e=>{e.preventDefault();if(!selected||pending)return;pending=true;const tx=selected;$("reviewBtn").disabled=true;$("download").disabled=true;$("verify").disabled=true;try{
+ const date=new Date().toISOString();const e=await event(tx,"fixture.review","info","Human training disposition recorded. Analyst disposition: "+$("decision").value,date);
+ await appendEvent(e);$("reviewStatus").textContent="Disposition recorded for "+tx.id;renderAudit();update();
+ }catch{showErr();}finally{pending=false;renderDetail();$("download").disabled=false;$("verify").disabled=false;}};
+$("verify").onclick=async()=>{$("exportStatus").textContent=(await verifyChain()?"Chain consistent: "+audit.length+" linked records.":"Chain mismatch.");};
+$("download").onclick=async()=>{const report={schema_version:"1",fictional:true,input_sha256:await sha({fictional:true,transactions:fixture}),transactions:fixture,events,audit};const blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="aegisledger-fictional-report.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$("exportStatus").textContent="Downloaded "+events.length+" fixture events."};
+runReset().catch(showErr);
+</script>
+</body>
+</html>
